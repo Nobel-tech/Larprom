@@ -23,7 +23,7 @@
   }
   a { color: inherit; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-
+ 
   nav {
     display: flex; justify-content: space-between; align-items: center;
     padding: 18px 6vw; border-bottom: 1px solid var(--line);
@@ -31,7 +31,7 @@
   nav img { height: 34px; width: auto; display: block; }
   nav .links a { margin-left: 24px; text-decoration: none; font-size: .85rem; color: var(--muted); }
   nav .links a:hover { color: var(--paper); }
-
+ 
   .hero { padding: 36px 6vw 80px; max-width: 1100px; margin: 0 auto; }
   .hero-logo { width: min(340px, 70vw); height: auto; display: block; margin-bottom: 36px; }
   .badge {
@@ -54,7 +54,7 @@
   .btn svg { width: 18px; height: 18px; }
   .btn.ghost { background: transparent; color: var(--paper); border: 1px solid var(--line); }
   .btn.hidden { display: none; }
-
+ 
   .console {
     margin-top: 36px; max-width: 580px; display: none;
     border: 1px solid var(--line); background: #050505; padding: 18px;
@@ -66,41 +66,41 @@
   .console .row.warn { color: #ff8a5b; }
   .progress { height: 4px; background: var(--line); margin-top: 16px; }
   .progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s; }
-
+ 
   section { padding: 80px 6vw; border-top: 1px solid var(--line); max-width: 1100px; margin: 0 auto; }
   h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; letter-spacing: -1px; text-transform: uppercase; margin-bottom: 36px; }
-
+ 
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border: 1px solid var(--line); }
   .item { padding: 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .item svg { width: 28px; height: 28px; color: var(--accent); margin-bottom: 18px; }
   .item h3 { font-size: 1.05rem; margin-bottom: 8px; }
   .item p { color: var(--muted); font-size: .92rem; }
-
+ 
   .release { border-left: 2px solid var(--accent); padding: 4px 0 4px 22px; }
   .release .date { font-family: ui-monospace, Menlo, monospace; color: var(--accent); font-size: .9rem; }
   .release h3 { font-size: 1.3rem; margin: 6px 0 10px; }
   .release ul { list-style: none; color: var(--muted); }
   .release li { padding: 6px 0; border-bottom: 1px dashed var(--line); }
   .release li::before { content: "- "; color: var(--accent); }
-
+ 
   .downloads { display: flex; gap: 14px; flex-wrap: wrap; }
   .dl-note { margin-top: 20px; color: var(--muted); font-size: .92rem; min-height: 1.4em; }
   .dl-note.show { color: var(--accent); }
-
+ 
   .faq details { border-bottom: 1px solid var(--line); padding: 20px 0; }
   .faq summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary svg { width: 18px; height: 18px; transition: transform .2s; }
   .faq details[open] summary svg { transform: rotate(45deg); }
   .faq p { color: var(--muted); margin-top: 12px; max-width: 680px; }
-
+ 
   .notice {
     display: flex; gap: 14px; align-items: flex-start;
     border: 1px solid var(--accent); padding: 22px; margin-top: 50px;
     color: #cfcdc5; font-size: .92rem;
   }
   .notice svg { width: 22px; height: 22px; flex: none; color: var(--accent); }
-
+ 
   footer {
     padding: 40px 6vw; border-top: 1px solid var(--line);
     color: var(--muted); font-size: .85rem;
@@ -135,10 +135,11 @@
   .faq summary svg { width: 18px !important; height: 18px !important; padding: 0; color: var(--accent); }
   .faq details p { padding: 0 24px 22px; margin-top: 0; font-size: .95rem; animation: slide .3s cubic-bezier(.2, 1.2, .4, 1); }
   @keyframes slide { from { transform: translateY(-8px); } to { transform: none; } }
+  nav { position: sticky; top: 0; z-index: 50; background: var(--ink); }
 </style>
 </head>
 <body>
-
+ 
 <nav>
   <div class="logo">
     <img src="larp-logo.png" alt="Larp ROM logo" style="height:28px;width:auto;display:block">
@@ -151,7 +152,7 @@
     <a href="#faq">FAQ</a>
   </div>
 </nav>
-
+ 
 <header class="hero">
   <div class="badge">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 4v6c0 5-4 9-9 10-5-1-9-5-9-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
@@ -160,7 +161,7 @@
   <h1>Larp<br><span class="accent">ROM</span></h1>
   <p class="lede">Larp ROM is a custom ROM that uses a jailbreak and tweaks. It includes Sileo and more.</p>
   <p class="credit">Made by Nobel Tech Idea from LarpTech.</p>
-
+ 
   <div class="actions">
     <button class="btn" id="getBtn" style="padding:22px 44px;font-size:1.15rem">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v12M6 11l6 6 6-6M4 20h16"/></svg>
@@ -171,13 +172,13 @@
       See what you get
     </a>
   </div>
-
+ 
   <div class="console" id="console">
     <div class="row" id="lines"></div>
     <div class="progress"><i id="bar"></i></div>
   </div>
 </header>
-
+ 
 <section id="what" class="reveal">
   <h2>What you get</h2>
   <div class="grid">
@@ -198,7 +199,7 @@
     </div>
   </div>
 </section>
-
+ 
 <section id="downloads" class="reveal">
   <h2>Downloads</h2>
   <div class="downloads">
@@ -213,7 +214,7 @@
   </div>
   <p class="dl-note" id="dlNote"></p>
 </section>
-
+ 
 <section id="changelog" class="reveal">
   <h2>Changelog</h2>
   <div class="release reveal">
@@ -227,7 +228,7 @@
     </ul>
   </div>
 </section>
-
+ 
 <section id="faq" class="reveal" class="faq">
   <h2>Questions</h2>
   <details>
@@ -246,15 +247,15 @@
     <summary>Which version should I pick?<svg width="18" height="18" style="flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></summary>
     <p>Pick 18.7.12 or 26.3 based on your device.</p>
   </details>
-
+ 
   
 </section>
-
+ 
 <footer>
   <span>Larp ROM. Made for fun.</span>
   <span>Nothing was installed.</span>
 </footer>
-
+ 
 <script>
   const getBtn = document.getElementById('getBtn');
   const specsBtn = document.getElementById('specsBtn');
@@ -262,7 +263,7 @@
   const lines = document.getElementById('lines');
   const bar = document.getElementById('bar');
   const dlNote = document.getElementById('dlNote');
-
+ 
   const log = [
     ["> connecting to device...", ""],
     ["> checking bootloader...", ""],
@@ -275,7 +276,7 @@
     ["> ERROR: nothing was installed", "warn"],
     ["> your phone is still locked. have a nice day.", "ok"]
   ];
-
+ 
   getBtn.addEventListener('click', () => {
     getBtn.disabled = true;
     document.getElementById('downloads').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -297,7 +298,7 @@
       }
     }, 700);
   });
-
+ 
   document.querySelectorAll('[data-dl]').forEach(b => {
     b.addEventListener('click', () => {
       dlNote.classList.add('show');
@@ -305,7 +306,7 @@
       document.querySelector('footer').scrollIntoView({ behavior: 'smooth', block: 'end' });
     });
   });
-
+ 
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -315,3 +316,4 @@
 </script>
 </body>
 </html>
+ 
