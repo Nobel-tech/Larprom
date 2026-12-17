@@ -1,1 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Larp ROM</title>
+<link rel="icon" href="larp-logo.png">
+<style>
+  :root {
+    --ink: #0b0b0c;
+    --paper: #f2f0ea;
+    --muted: #8a8a84;
+    --accent: #c6ff3d;
+    --line: #2a2a2a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Helvetica Neue", Arial, system-ui, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  a { color: inherit; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 6vw; border-bottom: 1px solid var(--line);
+  }
+  nav img { height: 34px; width: auto; display: block; }
+  nav .links a { margin-left: 24px; text-decoration: none; font-size: .85rem; color: var(--muted); }
+  nav .links a:hover { color: var(--paper); }
+
+  .hero { padding: 36px 6vw 80px; max-width: 1100px; margin: 0 auto; }
+  .hero-logo { width: min(340px, 70vw); height: auto; display: block; margin-bottom: 36px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: ui-monospace, Menlo, monospace; font-size: .85rem;
+    color: var(--accent); border: 1px solid var(--accent);
+    padding: 7px 12px; margin-bottom: 28px;
+  }
+  .badge svg { width: 15px; height: 15px; }
+  .lede { margin-top: 40px; max-width: 580px; font-size: .92rem; color: #cfcdc5; }
+  .actions { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 26px; font-weight: 700; font-size: .95rem;
+    background: var(--accent); color: var(--ink); border: none; cursor: pointer;
+    text-decoration: none; transition: transform .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:disabled { opacity: .5; cursor: default; transform: none; }
+  .btn svg { width: 18px; height: 18px; }
+  .btn.ghost { background: transparent; color: var(--paper); border: 1px solid var(--line); }
+  .btn.hidden { display: none; }
+
+  .console {
+    margin-top: 36px; max-width: 580px; display: none;
+    border: 1px solid var(--line); background: #050505; padding: 18px;
+    font-family: ui-monospace, Menlo, monospace; font-size: .85rem;
+  }
+  .console.show { display: block; }
+  .console .row { color: var(--muted); white-space: pre-wrap; }
+  .console .row.ok { color: var(--accent); }
+  .console .row.warn { color: #ff8a5b; }
+  .progress { height: 4px; background: var(--line); margin-top: 16px; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s; }
+
+  section { padding: 80px 6vw; border-top: 1px solid var(--line); max-width: 1100px; margin: 0 auto; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; letter-spacing: -1px; text-transform: uppercase; margin-bottom: 36px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border: 1px solid var(--line); }
+  .item { padding: 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .item svg { width: 28px; height: 28px; color: var(--accent); margin-bottom: 18px; }
+  .item h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .item p { color: var(--muted); font-size: .92rem; }
+
+  .release { border-left: 2px solid var(--accent); padding: 4px 0 4px 22px; }
+  .release .date { font-family: ui-monospace, Menlo, monospace; color: var(--accent); font-size: .9rem; }
+  .release h3 { font-size: 1.3rem; margin: 6px 0 10px; }
+  .release ul { list-style: none; color: var(--muted); }
+  .release li { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .release li::before { content: "- "; color: var(--accent); }
+
+  .downloads { display: flex; gap: 14px; flex-wrap: wrap; }
+  .dl-note { margin-top: 20px; color: var(--muted); font-size: .92rem; min-height: 1.4em; }
+  .dl-note.show { color: var(--accent); }
+
+  .faq details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+  .faq summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary svg { width: 18px; height: 18px; transition: transform .2s; }
+  .faq details[open] summary svg { transform: rotate(45deg); }
+  .faq p { color: var(--muted); margin-top: 12px; max-width: 680px; }
+
+  .notice {
+    display: flex; gap: 14px; align-items: flex-start;
+    border: 1px solid var(--accent); padding: 22px; margin-top: 50px;
+    color: #cfcdc5; font-size: .92rem;
+  }
+  .notice svg { width: 22px; height: 22px; flex: none; color: var(--accent); }
+
+  footer {
+    padding: 40px 6vw; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: .85rem;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .wordmark { font-weight: 900; font-size: 1.2rem; letter-spacing: 1px; }
+  .top-logo { width: min(420px, 80vw); display: block; margin: 40px auto 0; }
+  .logo { font-weight: 900; font-size: 1.1rem; letter-spacing: .5px; text-transform: uppercase; display: flex; gap: 10px; align-items: center; }
+  .logo svg { width: 22px; height: 22px; }
+  nav .links a { margin-left: 24px; text-decoration: none; font-size: .85rem; color: var(--muted); }
+  nav .links a:hover { color: var(--paper); }
+  h1 { font-size: clamp(3.4rem, 12vw, 9rem); font-weight: 900; line-height: .9; letter-spacing: -4px; text-transform: uppercase; }
+  h1 .accent { color: var(--accent); }
+  .badge svg { width: 14px; height: 14px; }
+  .credit { margin-top: 14px; font-size: .8rem; color: var(--muted); }
+  html { scroll-behavior: smooth; }
+  .reveal { transform: translateY(28px) scale(.96); transition: transform .45s cubic-bezier(.2, 1.4, .4, 1); }
+  .reveal.in { transform: none; }
+  .item { transition: transform .2s cubic-bezier(.2, 1.4, .4, 1), border-color .2s; }
+  .item:hover { transform: translateY(-5px) scale(1.02); }
+  .btn { transition: transform .18s cubic-bezier(.2, 1.6, .4, 1), box-shadow .2s; }
+  .btn:hover { transform: translateY(-3px) scale(1.04); }
+  .btn:active { transform: scale(.94); }
+  .badge { animation: pop .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+  h1 { animation: pop .6s .1s cubic-bezier(.2, 1.4, .4, 1) both; }
+  @keyframes pop { from { transform: scale(.8); } to { transform: scale(1); } }
+  .faq details { border: 1px solid var(--line); background: rgba(255,255,255,.02); margin-bottom: 12px; padding: 0; transition: border-color .25s, background .25s; }
+  .faq details:hover { border-color: #444; }
+  .faq details[open] { border-color: var(--accent); background: rgba(198,255,61,.04); }
+  .faq summary { padding: 20px 24px; font-size: 1.02rem; transition: color .2s; }
+  .faq summary:hover { color: var(--accent); }
+  .faq summary svg { width: 18px !important; height: 18px !important; padding: 0; color: var(--accent); }
+  .faq details p { padding: 0 24px 22px; margin-top: 0; font-size: .95rem; animation: slide .3s cubic-bezier(.2, 1.2, .4, 1); }
+  @keyframes slide { from { transform: translateY(-8px); } to { transform: none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <img src="larp-logo.png" alt="Larp ROM logo" style="height:28px;width:auto;display:block">
+    Larp ROM
+  </div>
+  <div class="links">
+    <a href="#what">What you get</a>
+    <a href="#downloads">Downloads</a>
+    <a href="#changelog">Changelog</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 4v6c0 5-4 9-9 10-5-1-9-5-9-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+    Uses a jailbreak.
+  </div>
+  <h1>Larp<br><span class="accent">ROM</span></h1>
+  <p class="lede">Larp ROM is a custom ROM that uses a jailbreak and tweaks. It includes Sileo and more.</p>
+  <p class="credit">Made by Nobel Tech Idea from LarpTech.</p>
+
+  <div class="actions">
+    <button class="btn" id="getBtn" style="padding:22px 44px;font-size:1.15rem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v12M6 11l6 6 6-6M4 20h16"/></svg>
+      Get Larp ROM
+    </button>
+    <a class="btn ghost" id="specsBtn" href="#what">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>
+      See what you get
+    </a>
+  </div>
+
+  <div class="console" id="console">
+    <div class="row" id="lines"></div>
+    <div class="progress"><i id="bar"></i></div>
+  </div>
+</header>
+
+<section id="what" class="reveal">
+  <h2>What you get</h2>
+  <div class="grid">
+    <div class="item reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg>
+      <h3>Tweak support</h3>
+      <p>Built around tweaks. Tweaks need a jailbreak, and they can be dangerous to your device.</p>
+    </div>
+    <div class="item reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+      <h3>Tweak settings</h3>
+      <p>A settings app for your tweaks. Every toggle works, as long as you only look at it.</p>
+    </div>
+    <div class="item reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0z"/><path d="M12 8v4l2 2"/><path d="M16 4l4 4"/></svg>
+      <h3>Animations</h3>
+      <p>Everything bounces. Nothing is faster. Pick one and it still looks like the other one.</p>
+    </div>
+  </div>
+</section>
+
+<section id="downloads" class="reveal">
+  <h2>Downloads</h2>
+  <div class="downloads">
+    <button class="btn" data-dl="18.7.12">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v12M6 11l6 6 6-6M4 20h16"/></svg>
+      Download 18.7.12
+    </button>
+    <button class="btn" data-dl="26.3">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v12M6 11l6 6 6-6M4 20h16"/></svg>
+      Download 26.3
+    </button>
+  </div>
+  <p class="dl-note" id="dlNote"></p>
+</section>
+
+<section id="changelog" class="reveal">
+  <h2>Changelog</h2>
+  <div class="release reveal">
+    <div class="date">17 December 2026</div>
+    <h3>Larp ROM 1.0, first release</h3>
+    <ul>
+      <li>First public release.</li>
+      <li>Supports iOS 16 and iOS 15.</li>
+      <li>Ships with Sileo and the tweak settings app.</li>
+      <li>Available as Larp ROM 18.7.12 and Larp ROM 26.3.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq" class="reveal" class="faq">
+  <h2>Questions</h2>
+  <details>
+    <summary>Do I need a jailbreak?<svg width="18" height="18" style="flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></summary>
+    <p>Yes. Larp ROM needs a jailbreak to run its tweaks.</p>
+  </details>
+  <details>
+    <summary>Can it be dangerous?<svg width="18" height="18" style="flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></summary>
+    <p>Yes. Jailbreaks and tweaks can cause crashes, data loss, and other problems. Install at your own risk.</p>
+  </details>
+  <details>
+    <summary>What does tweak OS mean?<svg width="18" height="18" style="flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></summary>
+    <p>It means the system is built around tweaks, which are small add-ons that change how the phone behaves.</p>
+  </details>
+  <details>
+    <summary>Which version should I pick?<svg width="18" height="18" style="flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></summary>
+    <p>Pick 18.7.12 or 26.3 based on your device.</p>
+  </details>
+
+  
+</section>
+
+<footer>
+  <span>Larp ROM. Made for fun.</span>
+  <span>Nothing was installed.</span>
+</footer>
+
+<script>
+  const getBtn = document.getElementById('getBtn');
+  const specsBtn = document.getElementById('specsBtn');
+  const consoleBox = document.getElementById('console');
+  const lines = document.getElementById('lines');
+  const bar = document.getElementById('bar');
+  const dlNote = document.getElementById('dlNote');
+
+  const log = [
+    ["> connecting to device...", ""],
+    ["> checking bootloader...", ""],
+    ["> requesting root...", "warn"],
+    ["> root denied. continuing anyway.", "warn"],
+    ["> installing Sileo...", ""],
+    ["> patching system files...", ""],
+    ["> patch 1 of 1 applied", "ok"],
+    ["> rebooting...", ""],
+    ["> ERROR: nothing was installed", "warn"],
+    ["> your phone is still locked. have a nice day.", "ok"]
+  ];
+
+  getBtn.addEventListener('click', () => {
+    getBtn.disabled = true;
+    document.getElementById('downloads').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    specsBtn.remove();
+    consoleBox.classList.add('show');
+    lines.innerHTML = "";
+    let i = 0;
+    const timer = setInterval(() => {
+      const [text, cls] = log[i];
+      const div = document.createElement('div');
+      div.className = 'row ' + cls;
+      div.textContent = text;
+      lines.appendChild(div);
+      bar.style.width = ((i + 1) / log.length * 100) + '%';
+      i++;
+      if (i >= log.length) {
+        clearInterval(timer);
+        getBtn.textContent = "Install complete (nothing installed)";
+      }
+    }, 700);
+  });
+
+  document.querySelectorAll('[data-dl]').forEach(b => {
+    b.addEventListener('click', () => {
+      dlNote.classList.add('show');
+      dlNote.textContent = "Larp ROM " + b.dataset.dl + " is a parody. There is no file to download.";
+      document.querySelector('footer').scrollIntoView({ behavior: 'smooth', block: 'end' });
+    });
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
