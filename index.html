@@ -301,9 +301,11 @@
  
   document.querySelectorAll('[data-dl]').forEach(b => {
     b.addEventListener('click', () => {
+      getBtn.remove();
+      consoleBox.remove();
       dlNote.classList.add('show');
-      dlNote.textContent = "Larp ROM " + b.dataset.dl + " is a parody. There is no file to download.";
-      document.querySelector('footer').scrollIntoView({ behavior: 'smooth', block: 'end' });
+      dlNote.textContent = "Larp ROM " + b.dataset.dl + " is not available yet.";
+      document.getElementById('downloads').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
  
